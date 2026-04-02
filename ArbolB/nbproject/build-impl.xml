@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+*** GENERATED FROM project.xml - DO NOT EDIT  ***
+***         EDIT ../build.xml INSTEAD         ***
+-->
+<project name="ArbolB-impl" basedir="..">
+    <property file="nbproject/private/private.properties"/>
+    <property file="nbproject/project.properties"/>
+
+    <target name="default" depends="run" description="Build and run the project."/>
+
+    <target name="-pre-init">
+        <fail unless="src.dir">Must set src.dir</fail>
+        <fail unless="build.classes.dir">Must set build.classes.dir</fail>
+        <fail unless="dist.jar">Must set dist.jar</fail>
+        <fail unless="main.class">Must set main.class</fail>
+    </target>
+
+    <target name="init" depends="-pre-init">
+        <mkdir dir="${build.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+        <mkdir dir="${build.test.classes.dir}"/>
+    </target>
+
+    <target name="compile" depends="init" description="Compile source files.">
+        <javac srcdir="${src.dir}"
+               destdir="${build.classes.dir}"
+               source="${javac.source}"
+               target="${javac.target}"
+               encoding="${source.encoding}"
+               includeantruntime="false"
+               debug="true">
+            <classpath path="${javac.classpath}"/>
+        </javac>
+    </target>
+
+    <target name="jar" depends="compile" description="Package into JAR.">
+        <jar jarfile="${dist.jar}" basedir="${build.classes.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <target name="run" depends="jar" description="Run the project.">
+        <java jar="${dist.jar}" fork="true">
+            <classpath path="${run.classpath}"/>
+        </java>
+    </target>
+
+    <target name="clean" description="Clean build files.">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
